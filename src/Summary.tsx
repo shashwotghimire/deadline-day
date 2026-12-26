@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { MAX_TOTAL, dayNumber, liveStreak, msToMidnight, playersFor, resultsOf, shareText, totalOf, type Save } from './daily'
+import { useEffect, useState, type ReactNode } from 'react'
+import { MAX_TOTAL, dayNumber, msToMidnight, totalOf, type Result, type Transfer } from './daily'
 import { drawShareCard } from './shareCard'
 import { playButton } from './sound'
 
@@ -7,28 +7,40 @@ import { playButton } from './sound'
 const LOCAL = /^(127\.|10\.|192\.168\.|\[::1\])|(^|\.)localhost$/.test(location.hostname)
 const LINK = LOCAL ? undefined : location.origin + location.pathname
 
-export function Summary({ save, onNewDay, onReplay }: { save: Save; onNewDay: () => void; onReplay: () => void }) {
-  const players = playersFor(save.day)
-  const results = resultsOf(save)
+interface Props {
+  title: string
+  day: number
+  results: Result[]
+  streak: number
+  best: number
+  /** The switch to the other game. */
+  modes: ReactNode
+  /** The result as text to share, ending with the link if there is one. */
+  text: (url?: string) => string
+  rows: { transfer: Transfer; detail: string }[]
+  onNewDay: () => void
+  onReplay: () => void
+}
+
+export function Summary({ title, day, results, streak, best, modes, text: textWith, rows, onNewDay, onReplay }: Props) {
   const total = totalOf(results)
-  const streak = liveStreak(save)
-  const text = shareText(save.day, results, streak, LINK)
+  const text = textWith(LINK)
 
   const [image, setImage] = useState<{ file: File; url: string } | null>(null)
   const [status, setStatus] = useState('')
   useEffect(() => {
     let url = ''
     let live = true
-    void drawShareCard(save.day, resultsOf(save), liveStreak(save)).then((blob) => {
+    void drawShareCard(title, day, results, streak).then((blob) => {
       if (!blob || !live) return
       url = URL.createObjectURL(blob)
-      setImage({ url, file: new File([blob], `deadline-day-${save.day}.png`, { type: 'image/png' }) })
+      setImage({ url, file: new File([blob], `${title.toLowerCase().replaceAll(' ', '-')}-${day}.png`, { type: 'image/png' }) })
     })
     return () => {
       live = false
       URL.revokeObjectURL(url)
     }
-  }, [save])
+  }, [title, day, results, streak])
 
   async function copy() {
     playButton()
@@ -51,8 +63,9 @@ export function Summary({ save, onNewDay, onReplay }: { save: Save; onNewDay: ()
 
   return (
     <section className="summary">
+      {modes}
       <div className="card-image">
-        {image && <img src={image.url} width={1080} height={1080} alt={`Day ${save.day}: ${total} out of ${MAX_TOTAL}`} />}
+        {image && <img src={image.url} width={1080} height={1080} alt={`${title}, day ${day}: ${total} out of ${MAX_TOTAL}`} />}
       </div>
       <div className="actions">
         {'share' in navigator
@@ -65,18 +78,18 @@ export function Summary({ save, onNewDay, onReplay }: { save: Save; onNewDay: ()
 
       <dl className="stats">
         <div><dt>Streak</dt><dd>{streak}</dd></div>
-        <div><dt>Best streak</dt><dd>{save.best}</dd></div>
-        <NextDay day={save.day} onNewDay={onNewDay} />
+        <div><dt>Best streak</dt><dd>{best}</dd></div>
+        <NextDay day={day} onNewDay={onNewDay} />
       </dl>
 
       <h2>Today’s five</h2>
       <ol className="five">
-        {players.map((t, i) => (
+        {rows.map(({ transfer: t, detail }, i) => (
           <li key={t.id}>
             <img src={t.photo.file} alt="" />
             <div>
               <strong>{t.player}</strong>
-              <span>Fee €{t.feeEurM}m, {save.bids[i] ? `you bid €${save.bids[i]}m` : 'no bid'}</span>
+              <span>{detail}</span>
             </div>
             <b className={results[i].kind === 'exact' ? 'gold' : ''}>{results[i].score}</b>
           </li>

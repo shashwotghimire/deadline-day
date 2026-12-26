@@ -166,6 +166,39 @@ export function playRound(guess: number, fee: number, skipped = false) {
   scheduleOutcome(a.ctx, outcome, guess, fee, reactAt)
 }
 
+/** Cash landing with no verdict yet. */
+export function playPile(fee: number) {
+  const a = audio()
+  if (!a) return
+  stopRound()
+  const thuds = a.ctx.createGain()
+  thuds.connect(a.out)
+  const t0 = a.ctx.currentTime + 0.01
+  round = { reactAt: t0, thuds, outcome: a.ctx.createGain(), guess: fee, fee }
+  scheduleThuds(a.ctx, thuds, fee, fee, t0)
+}
+
+/** The jackpot for the right player, or the sad trombone. */
+export function playVerdict(right: boolean) {
+  const a = audio()
+  if (!a) return
+  stopRound()
+  const outcome = a.ctx.createGain()
+  outcome.connect(a.out)
+  const t = a.ctx.currentTime + 0.01
+  round = { reactAt: t, thuds: a.ctx.createGain(), outcome, guess: 1, fee: 1 }
+  if (right) jackpot(a.ctx, outcome, t)
+  else sadTrombone(a.ctx, outcome, t + 0.06)
+}
+
+/** Two short, low buzzes: not that player. */
+export function playWrong() {
+  const a = audio()
+  if (!a) return
+  const t = a.ctx.currentTime + 0.005
+  for (const at of [0, 0.13]) tone(a.ctx, a.out, { t: t + at, from: 175, to: 150, length: 0.1, hold: 0.05, gain: 0.3, type: 'sawtooth', lowpass: 1100 })
+}
+
 /** Cut the falling cash and go straight to the result, unless that is already playing. */
 export function skipRound() {
   if (!round || !context || !master) return

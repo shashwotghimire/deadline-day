@@ -26,30 +26,38 @@ export function playersFor(day: number): Transfer[] {
   return sets[index].map((id) => transfers.find((t) => t.id === id)!)
 }
 
-export interface Save {
+/** What every game keeps from one day to the next. */
+export interface Run {
   day: number
-  /** Bids so far in €m; 0 means the clock ran out with nothing chosen. */
-  bids: number[]
-  /** When the open round ends (epoch ms). Kept so a refresh does not reset the clock. */
-  deadline: number | null
   streak: number
   best: number
   /** Last day finished. */
   last: number | null
 }
 
-export function restore(raw: string | null, day: number): Save {
-  const fresh: Save = { day, bids: [], deadline: null, streak: 0, best: 0, last: null }
+export interface Save extends Run {
+  /** Bids so far in €m; 0 means the clock ran out with nothing chosen. */
+  bids: number[]
+  /** When the open round ends (epoch ms). Kept so a refresh does not reset the clock. */
+  deadline: number | null
+}
+
+/** Reads the streak from saved text, along with the rest of it, unchecked. Anything unreadable counts as nothing saved. */
+export function restoreRun(raw: string | null, day: number): { run: Run; old: Record<string, unknown> } {
+  let old: Record<string, unknown> = {}
   try {
-    const old = JSON.parse(raw ?? 'null') as Partial<Save> | null
-    if (!old || typeof old !== 'object') return fresh
-    const count = (n: unknown) => (Number.isInteger(n) && (n as number) > 0 ? (n as number) : 0)
-    const kept = { ...fresh, streak: count(old.streak), best: count(old.best), last: count(old.last) || null }
-    const valid = old.day === day && Array.isArray(old.bids) && old.bids.length <= PLAYERS && old.bids.every((b) => Number.isInteger(b) && b >= 0)
-    return valid ? { ...kept, bids: old.bids!, deadline: typeof old.deadline === 'number' ? old.deadline : null } : kept
-  } catch {
-    return fresh
-  }
+    const parsed: unknown = JSON.parse(raw ?? 'null')
+    if (parsed && typeof parsed === 'object') old = parsed as Record<string, unknown>
+  } catch { /* start afresh */ }
+  const count = (n: unknown) => (Number.isInteger(n) && (n as number) > 0 ? (n as number) : 0)
+  return { run: { day, streak: count(old.streak), best: count(old.best), last: count(old.last) || null }, old }
+}
+
+export function restore(raw: string | null, day: number): Save {
+  const { run, old } = restoreRun(raw, day)
+  const { bids, deadline } = old
+  const valid = old.day === day && Array.isArray(bids) && bids.length <= PLAYERS && bids.every((b) => Number.isInteger(b) && b >= 0)
+  return { ...run, bids: valid ? bids : [], deadline: valid && typeof deadline === 'number' ? deadline : null }
 }
 
 export const isFinished = (save: Save) => save.bids.length >= PLAYERS
@@ -57,21 +65,27 @@ export const isFinished = (save: Save) => save.bids.length >= PLAYERS
 export function addBid(save: Save, bid: number): Save {
   if (isFinished(save)) return save
   const next = { ...save, bids: [...save.bids, bid], deadline: null }
-  if (!isFinished(next)) return next
-  const streak = save.last === save.day - 1 ? save.streak + 1 : 1
-  return { ...next, streak, best: Math.max(save.best, streak), last: save.day }
+  return isFinished(next) ? creditDay(next) : next
 }
 
-/** Development only: clears a finished day, undoing its streak credit so a replay earns it back. */
-export function replayDay(save: Save): Save {
-  const cleared = { ...save, bids: [], deadline: null }
-  if (save.last !== save.day) return cleared
-  const streak = save.streak - 1
-  return { ...cleared, streak, last: streak > 0 ? save.day - 1 : null }
+/** Counts a day just finished towards the streak. */
+export function creditDay<T extends Run>(save: T): T {
+  const streak = save.last === save.day - 1 ? save.streak + 1 : 1
+  return { ...save, streak, best: Math.max(save.best, streak), last: save.day }
 }
+
+/** Development only: takes back a finished day's streak credit, so a replay earns it again. */
+export function uncreditDay<T extends Run>(save: T): T {
+  if (save.last !== save.day) return save
+  const streak = save.streak - 1
+  return { ...save, streak, last: streak > 0 ? save.day - 1 : null }
+}
+
+/** Development only: clears a finished day. */
+export const replayDay = (save: Save): Save => ({ ...uncreditDay(save), bids: [], deadline: null })
 
 /** A streak survives until a whole day is missed. */
-export function liveStreak(save: Save): number {
+export function liveStreak(save: Run): number {
   return save.last !== null && save.last >= save.day - 1 ? save.streak : 0
 }
 

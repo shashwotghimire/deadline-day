@@ -11,7 +11,7 @@ const CASH = '#79c99a'
 const EMPTY = '#263250'
 
 /** Draws the result as an image: one stack of cash per player, with a bundle for every point. */
-export async function drawShareCard(day: number, results: Result[], streak: number): Promise<Blob | null> {
+export async function drawShareCard(title: string, day: number, results: Result[], streak: number): Promise<Blob | null> {
   await Promise.all([500, 700].map((w) => document.fonts.load(`${w} 40px "Barlow Condensed"`))).catch(() => {})
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = SIZE
@@ -30,8 +30,8 @@ export async function drawShareCard(day: number, results: Result[], streak: numb
   g.fillRect(0, 0, SIZE, SIZE)
   g.fillStyle = SIGNAL
   g.fillRect(0, 0, SIZE, 130)
-  write('Deadline Day', 60, 90, 76, INK)
-  write(`#${day}`, SIZE - 60, 90, 76, INK, 'right')
+  write(title, 60, 90, 76, INK)
+  write(`Deadline Day #${day}`, SIZE - 60, 88, 48, INK, 'right', 500)
 
   const width = write(String(totalOf(results)), 60, 370, 250, TEXT)
   write(`/${MAX_TOTAL}`, 72 + width, 370, 100, QUIET)

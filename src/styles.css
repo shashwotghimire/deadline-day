@@ -200,3 +200,34 @@ button:active { transform: translateY(2px) scale(0.985); }
 .five .gold { color: var(--signal); }
 
 .dev { width: 100%; min-height: 44px; margin-bottom: 16px; border: 1px dashed var(--quiet); border-radius: 4px; background: none; color: var(--quiet); cursor: pointer; }
+
+.modes { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px; padding: 4px; border-radius: 4px; background: var(--raised); }
+.modes button { min-height: 44px; border: 0; border-radius: 3px; background: none; color: var(--quiet); font-weight: 700; cursor: pointer; }
+.modes [aria-current] { background: var(--text); color: var(--ink); }
+.intro:has(.modes) { padding-top: 16px; }
+
+/* Guess the player. The answer box sits near the top, clear of the phone keyboard. */
+.portrait { display: grid; place-items: center; width: 96px; height: 118px; overflow: hidden; border-radius: 4px; background: var(--raised); color: var(--quiet); font-size: 4rem; font-weight: 700; }
+.portrait .blurred { filter: blur(9px); transform: scale(1.15); }
+.clue { color: var(--signal); }
+.mystery .answer { grid-template-columns: 68px minmax(0, 1fr); padding: 0 16px; }
+.mystery .panel { min-height: 132px; }
+.picker { position: relative; }
+.picker input { display: block; width: 100%; height: 58px; padding: 0 14px; border: 2px solid var(--line); border-radius: 4px; background: var(--raised); font-size: 1.4rem; font-weight: 700; }
+.picker input::placeholder { color: var(--quiet); opacity: 1; font-weight: 500; }
+.picker input:focus { border-color: var(--signal); outline: 0; }
+.low .picker input { border-color: var(--red); }
+.picker ul, .nobody { position: absolute; z-index: 2; top: calc(100% + 2px); left: 0; right: 0; padding: 0; border-radius: 4px; background: var(--text); color: var(--ink); overflow: hidden; }
+.picker li { display: flex; align-items: center; min-height: 46px; padding: 0 14px; font-size: 1.25rem; font-weight: 700; list-style: none; cursor: pointer; }
+.picker li + li { border-top: 1px solid rgb(19 26 46 / 0.15); }
+.picker li[aria-selected='true'] { background: var(--signal); }
+.picker .nobody { padding: 10px 14px; }
+.tries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 0 16px; list-style: none; }
+.tries li { display: grid; place-items: center; min-height: 44px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--quiet); font-size: 1rem; line-height: 1.05; text-align: center; }
+.tries .now { border-color: var(--signal); color: var(--text); }
+.tries .miss { border-color: var(--red); color: var(--text); text-decoration: line-through; text-decoration-color: var(--red); animation: miss 320ms ease-out; }
+.tries .right { border-color: #79c99a; background: #79c99a; color: var(--ink); font-weight: 700; }
+.pass { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--quiet); cursor: pointer; }
+.verdict { margin-bottom: 8px; text-align: center; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+@keyframes miss { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .tries .miss { animation: none; } }
