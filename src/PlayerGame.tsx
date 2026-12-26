@@ -1,26 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { CashScene, type Drop } from './CashScene'
+import { useEffect, useMemo, useState } from 'react'
 import { Dial, Drain, ROUND_SECONDS, useCountdown } from './Countdown'
 import { PLAYERS, liveStreak, totalOf } from './daily'
 import {
   GUESSES, POINTS, addName, endRound, isPlayerDayDone, mysteriesFor, playerResults, playerShareText, replayPlayerDay, restorePlayerSave, suggest,
   type PlayerSave,
 } from './guessPlayer'
-import { ModeSwitch, Move, POSITIONS, PhotoCredit, Progress, Ticker, colorsOf, type Mode } from './parts'
-import { readSave, reducedMotion, today, writeSave } from './session'
-import { loadWhistle, playButton, playClockStart, playFullTime, playKickoff, playPile, playTimeUp, playVerdict, playWrong, stopRound } from './sound'
+import { ModeSwitch, Move, POSITIONS, PhotoCredit, Progress, Ticker, type Mode } from './parts'
+import { readSave, today, writeSave } from './session'
+import { loadWhistle, playButton, playClockStart, playFullTime, playKickoff, playTimeUp, playVerdict, playWrong, stopRound } from './sound'
 import { Summary } from './Summary'
 
 const SAVE_KEY = 'deadline-day-player'
 const load = (day: number) => restorePlayerSave(readSave(SAVE_KEY), day)
-const ignore = () => {}
 
 export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
   const [save, setSave] = useState(() => load(today()))
   const [phase, setPhase] = useState<'intro' | 'guess' | 'reveal' | 'summary'>(() => (isPlayerDayDone(save) ? 'summary' : 'intro'))
-  const [drop, setDrop] = useState<Drop | null>(null)
   const [timedOut, setTimedOut] = useState(false)
-  const tag = useRef<HTMLDivElement>(null)
 
   useEffect(() => { void loadWhistle() }, [])
 
@@ -43,13 +39,7 @@ export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
     setSave(next)
   }
   function openRound(from: PlayerSave) {
-    const next = mysteriesFor(from.day)[from.rounds.length]
-    // Have the photo ready for the second hint.
-    new Image().src = next.photo.file
-    const still = reducedMotion()
     setTimedOut(false)
-    setDrop({ guess: next.feeEurM, fee: next.feeEurM, colors: colorsOf(next.to), still })
-    if (!still) playPile(next.feeEurM)
     // A round already under way keeps its clock, even through a refresh.
     update({ ...from, deadline: from.deadline ?? Date.now() + ROUND_SECONDS * 1000 })
     setPhase('guess')
@@ -88,7 +78,6 @@ export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
   }
   function replay() {
     playButton()
-    setDrop(null)
     update(replayPlayerDay(save))
     setPhase('intro')
   }
@@ -128,7 +117,7 @@ export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
               ? 'The clock kept running while you were away.'
               : started
                 ? `You have ${totalOf(results)} points so far.`
-                : `You get the fee and the two clubs. Name the player in ${GUESSES} guesses and ${ROUND_SECONDS} seconds. Each miss earns a hint.`}
+                : `You get the fee and the two clubs. Name the player in ${GUESSES} guesses and ${ROUND_SECONDS} seconds. Each miss earns a hint and a sharper photo.`}
           </p>
           {streak > 0 && <p className="streak"><b>{streak}</b> day streak{save.last !== save.day && '. Finish today to keep it going.'}</p>}
         </section>
@@ -136,11 +125,6 @@ export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
         <div className="clues">
           <Progress index={index} results={results} />
           <section className="card" aria-label="Transfer">
-            <div className="portrait">
-              {over || names.length >= 2
-                ? <img key={transfer.id} className={over ? '' : 'blurred'} src={transfer.photo.file} alt={over ? transfer.player : 'Blurred photo of the player'} />
-                : <span aria-hidden="true">?</span>}
-            </div>
             <div>
               <h2>{over ? transfer.player : `€${transfer.feeEurM}m`}</h2>
               <p className="facts">
@@ -161,6 +145,20 @@ export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {phase === 'intro' ? <div /> : (
+        <div className={`portrait ${over ? (score ? 'found' : 'shown') : `misses-${names.length}`}`}>
+          {/* A new element each round, so the last player never sharpens or blurs into the next. */}
+          <img key={transfer.id} src={transfer.photo.file} alt={over ? transfer.player : 'Blurred photo of the player'} draggable={false} />
+          {score > 0 && <p className="stamp-photo" aria-hidden="true">{names.length > 1 ? 'Got it!' : 'First try!'}</p>}
+        </div>
+      )}
+
+      <section className="panel" aria-live="polite">
+        {phase === 'intro' && <button type="button" className="main" onClick={begin}>{started ? 'Carry on' : 'Kick off'}</button>}
+        {phase !== 'intro' && (
           <ol className="tries" aria-label="Guesses">
             {POINTS.map((points, i) => {
               const right = names[i] === transfer.player
@@ -172,16 +170,7 @@ export function PlayerGame({ onMode }: { onMode: (mode: Mode) => void }) {
               )
             })}
           </ol>
-        </div>
-      )}
-
-      <div className="stage">
-        <CashScene drop={drop} skipped={false} held={!score} tagRef={tag} onDone={ignore} />
-        <div ref={tag} className="tag stamp exact" aria-hidden="true">{names.length > 1 ? 'Got it!' : 'First try!'}</div>
-      </div>
-
-      <section className="panel" aria-live="polite">
-        {phase === 'intro' && <button type="button" className="main" onClick={begin}>{started ? 'Carry on' : 'Kick off'}</button>}
+        )}
         {phase === 'guess' && (
           <>
             <button type="button" className="pass" onClick={() => settle(endRound(save))}>Pass</button>

@@ -16,8 +16,6 @@ export interface Drop {
 interface Props {
   drop: Drop | null
   skipped: boolean
-  /** Stop once the pile has landed, and only react when this is lifted. */
-  held?: boolean
   tagRef: RefObject<HTMLDivElement | null>
   onDone: () => void
 }
@@ -51,12 +49,11 @@ export function CashScene(props: Props) {
   )
 }
 
-function Pile({ drop, skipped, held = false, tagRef, onDone }: Props) {
+function Pile({ drop, skipped, tagRef, onDone }: Props) {
   const bundles = useRef<THREE.InstancedMesh>(null)
   const notes = useRef<THREE.InstancedMesh>(null)
   const startedAt = useRef<number | null>(null)
   const finished = useRef(false)
-  const wasHeld = useRef(false)
   const confetti = useMemo(() => (drop ? [GOLD, GOLD, ...drop.colors.map((c) => new THREE.Color(c))] : []), [drop])
   const invalidate = useThree((s) => s.invalidate)
 
@@ -77,7 +74,7 @@ function Pile({ drop, skipped, held = false, tagRef, onDone }: Props) {
     invalidate()
   }, [drop, invalidate])
 
-  useEffect(() => { invalidate() }, [skipped, held, invalidate])
+  useEffect(() => { invalidate() }, [skipped, invalidate])
 
   useFrame(({ camera, size }) => {
     const mesh = bundles.current!
@@ -98,11 +95,7 @@ function Pile({ drop, skipped, held = false, tagRef, onDone }: Props) {
     const time = timeline(guess)
     // Skipping jumps the clock to the end, where a burst is still in the air.
     if (skipped) startedAt.current = Math.min(startedAt.current, now - time.end)
-    // Letting go starts the reaction at once, however long the pile has been waiting.
-    if (wasHeld.current && !held) startedAt.current = now - time.react
-    wasHeld.current = held
-    const running = drop.still ? Infinity : Math.max(now - startedAt.current, skipped ? time.end : 0)
-    const elapsed = held ? Math.min(running, time.react) : running
+    const elapsed = drop.still ? Infinity : Math.max(now - startedAt.current, skipped ? time.end : 0)
     const t = Math.min(elapsed, time.end)
     const { kind, golden } = judge(guess, fee)
     const react = clamp01((t - time.react) / REACT)
@@ -212,7 +205,7 @@ function Pile({ drop, skipped, held = false, tagRef, onDone }: Props) {
       }
     }
 
-    if (elapsed < (held ? time.react : time.end) || flying) invalidate()
+    if (elapsed < time.end || flying) invalidate()
     if (t >= time.end && !finished.current) {
       finished.current = true
       onDone()

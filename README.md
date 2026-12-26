@@ -3,7 +3,7 @@
 A daily web game about football transfers, with two ways to play. Each has five rounds of 20 seconds and its own streak.
 
 - **Guess the fee:** see the player, bid what they cost, and watch your bid land as cash.
-- **Guess the player:** see the fee and the two clubs, and name the player in three guesses, worth 100, 60 and 30 points. A first miss shows position and age, a second shows a blurred photo.
+- **Guess the player:** see the fee and the two clubs, and name the player in three guesses, worth 100, 60 and 30 points. The photo starts blurred and sharpens with each miss, and the first miss also shows position and age.
 
 ```bash
 npm install

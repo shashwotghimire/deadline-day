@@ -207,11 +207,18 @@ button:active { transform: translateY(2px) scale(0.985); }
 .intro:has(.modes) { padding-top: 16px; }
 
 /* Guess the player. The answer box sits near the top, clear of the phone keyboard. */
-.portrait { display: grid; place-items: center; width: 96px; height: 118px; overflow: hidden; border-radius: 4px; background: var(--raised); color: var(--quiet); font-size: 4rem; font-weight: 700; }
-.portrait .blurred { filter: blur(9px); transform: scale(1.15); }
+/* The photo sharpens with each miss, and is clear once the round is over. */
+.portrait { container-type: inline-size; position: relative; justify-self: center; height: calc(100% - 24px); max-width: calc(100% - 32px); margin-top: 12px; aspect-ratio: 4 / 5; border-radius: 6px; background: var(--raised); overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; pointer-events: none; user-select: none; -webkit-touch-callout: none; transition: filter 350ms ease-out, transform 350ms ease-out; }
+.misses-0 img { filter: blur(16cqw); transform: scale(1.3); }
+.misses-1 img { filter: blur(11cqw); transform: scale(1.2); }
+.misses-2 img { filter: blur(7cqw); transform: scale(1.1); }
+.portrait.found { outline: 4px solid var(--signal); }
+.stamp-photo { position: absolute; right: 10px; bottom: 14px; padding: 4px 12px 7px; border: 4px solid var(--ink); outline: 4px solid var(--signal); background: var(--signal); color: var(--ink); font-size: 1.9rem; font-weight: 700; line-height: 1; transform: rotate(-5deg); animation: slam 200ms ease-out; }
 .clue { color: var(--signal); }
 .mystery .answer { grid-template-columns: 68px minmax(0, 1fr); padding: 0 16px; }
-.mystery .panel { min-height: 132px; }
+.mystery:not(:has(.intro)) .panel { min-height: 0; }
+.mystery .card { grid-template-columns: minmax(0, 1fr); }
 .picker { position: relative; }
 .picker input { display: block; width: 100%; height: 58px; padding: 0 14px; border: 2px solid var(--line); border-radius: 4px; background: var(--raised); font-size: 1.4rem; font-weight: 700; }
 .picker input::placeholder { color: var(--quiet); opacity: 1; font-weight: 500; }
@@ -222,7 +229,7 @@ button:active { transform: translateY(2px) scale(0.985); }
 .picker li + li { border-top: 1px solid rgb(19 26 46 / 0.15); }
 .picker li[aria-selected='true'] { background: var(--signal); }
 .picker .nobody { padding: 10px 14px; }
-.tries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 0 16px; list-style: none; }
+.tries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; padding: 0; list-style: none; }
 .tries li { display: grid; place-items: center; min-height: 44px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--quiet); font-size: 1rem; line-height: 1.05; text-align: center; }
 .tries .now { border-color: var(--signal); color: var(--text); }
 .tries .miss { border-color: var(--red); color: var(--text); text-decoration: line-through; text-decoration-color: var(--red); animation: miss 320ms ease-out; }
@@ -230,4 +237,5 @@ button:active { transform: translateY(2px) scale(0.985); }
 .pass { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--quiet); cursor: pointer; }
 .verdict { margin-bottom: 8px; text-align: center; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 @keyframes miss { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
-@media (prefers-reduced-motion: reduce) { .tries .miss { animation: none; } }
+@keyframes slam { from { opacity: 0; transform: rotate(-5deg) scale(3); } }
+@media (prefers-reduced-motion: reduce) { .tries .miss, .stamp-photo { animation: none; } .portrait img { transition: none; } }
