@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Transfermarkt-derived candidate data: kept local until its terms are checked.
+# The game does not use these. data/README.md explains how to rebuild them.
+data/transfer-archive.csv.gz
+data/top-five-transfers.csv

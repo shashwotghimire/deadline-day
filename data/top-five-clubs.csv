@@ -1,0 +1,42 @@
+club_id,club_name,league
+11,Arsenal,Premier League
+405,Aston Villa,Premier League
+631,Chelsea,Premier League
+29,Everton,Premier League
+31,Liverpool,Premier League
+281,Manchester City,Premier League
+985,Manchester United,Premier League
+762,Newcastle United,Premier League
+148,Tottenham Hotspur,Premier League
+379,West Ham United,Premier League
+621,Athletic Club,La Liga
+13,Atlético Madrid,La Liga
+131,Barcelona,La Liga
+150,Real Betis,La Liga
+418,Real Madrid,La Liga
+368,Sevilla,La Liga
+1049,Valencia,La Liga
+1050,Villarreal,La Liga
+5,AC Milan,Serie A
+800,Atalanta,Serie A
+430,Fiorentina,Serie A
+46,Inter Milan,Serie A
+506,Juventus,Serie A
+398,Lazio,Serie A
+6195,Napoli,Serie A
+12,Roma,Serie A
+15,Bayer Leverkusen,Bundesliga
+27,Bayern Munich,Bundesliga
+16,Borussia Dortmund,Bundesliga
+18,Borussia Mönchengladbach,Bundesliga
+24,Eintracht Frankfurt,Bundesliga
+23826,RB Leipzig,Bundesliga
+33,Schalke 04,Bundesliga
+79,VfB Stuttgart,Bundesliga
+826,Lens,Ligue 1
+1082,Lille,Ligue 1
+1041,Lyon,Ligue 1
+244,Marseille,Ligue 1
+162,Monaco,Ligue 1
+417,Nice,Ligue 1
+583,Paris Saint-Germain,Ligue 1

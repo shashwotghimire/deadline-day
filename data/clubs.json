@@ -1,0 +1,740 @@
+{
+  "arsenal": {
+    "name": "Arsenal",
+    "league": "Premier League",
+    "colors": [
+      "#EF0107",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "chelsea": {
+    "name": "Chelsea",
+    "league": "Premier League",
+    "colors": [
+      "#034694",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "liverpool": {
+    "name": "Liverpool",
+    "league": "Premier League",
+    "colors": [
+      "#C8102E",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "manchester-city": {
+    "name": "Manchester City",
+    "league": "Premier League",
+    "colors": [
+      "#6CABDD",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "manchester-united": {
+    "name": "Manchester United",
+    "league": "Premier League",
+    "colors": [
+      "#DA291C",
+      "#FBE122"
+    ],
+    "logo": null
+  },
+  "tottenham": {
+    "name": "Tottenham Hotspur",
+    "league": "Premier League",
+    "colors": [
+      "#FFFFFF",
+      "#132257"
+    ],
+    "logo": null
+  },
+  "athletic-club": {
+    "name": "Athletic Club",
+    "league": "La Liga",
+    "colors": [
+      "#EE2523",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "atletico-madrid": {
+    "name": "Atlético Madrid",
+    "league": "La Liga",
+    "colors": [
+      "#CB3524",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "barcelona": {
+    "name": "Barcelona",
+    "league": "La Liga",
+    "colors": [
+      "#A50044",
+      "#004D98"
+    ],
+    "logo": null
+  },
+  "levante": {
+    "name": "Levante",
+    "league": "La Liga",
+    "colors": [
+      "#B4053F",
+      "#005CA5"
+    ],
+    "logo": null
+  },
+  "real-madrid": {
+    "name": "Real Madrid",
+    "league": "La Liga",
+    "colors": [
+      "#FFFFFF",
+      "#FEBE10"
+    ],
+    "logo": null
+  },
+  "valencia": {
+    "name": "Valencia",
+    "league": "La Liga",
+    "colors": [
+      "#FFFFFF",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "juventus": {
+    "name": "Juventus",
+    "league": "Serie A",
+    "colors": [
+      "#000000",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "milan": {
+    "name": "AC Milan",
+    "league": "Serie A",
+    "colors": [
+      "#FB090B",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "napoli": {
+    "name": "Napoli",
+    "league": "Serie A",
+    "colors": [
+      "#12A0D7",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "roma": {
+    "name": "Roma",
+    "league": "Serie A",
+    "colors": [
+      "#8E1F2F",
+      "#F0BC42"
+    ],
+    "logo": null
+  },
+  "bayern-munich": {
+    "name": "Bayern Munich",
+    "league": "Bundesliga",
+    "colors": [
+      "#DC052D",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "borussia-dortmund": {
+    "name": "Borussia Dortmund",
+    "league": "Bundesliga",
+    "colors": [
+      "#FDE100",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "borussia-monchengladbach": {
+    "name": "Borussia Mönchengladbach",
+    "league": "Bundesliga",
+    "colors": [
+      "#FFFFFF",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "wolfsburg": {
+    "name": "Wolfsburg",
+    "league": "Bundesliga",
+    "colors": [
+      "#65B32E",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "lille": {
+    "name": "Lille",
+    "league": "Ligue 1",
+    "colors": [
+      "#E01E13",
+      "#20325F"
+    ],
+    "logo": null
+  },
+  "lyon": {
+    "name": "Lyon",
+    "league": "Ligue 1",
+    "colors": [
+      "#FFFFFF",
+      "#DA0812"
+    ],
+    "logo": null
+  },
+  "monaco": {
+    "name": "Monaco",
+    "league": "Ligue 1",
+    "colors": [
+      "#E51B22",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "psg": {
+    "name": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "colors": [
+      "#004170",
+      "#DA291C"
+    ],
+    "logo": null
+  },
+  "benfica": {
+    "name": "Benfica",
+    "league": "Primeira Liga",
+    "colors": [
+      "#E30613",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "villarreal": {
+    "name": "Villarreal",
+    "league": "La Liga",
+    "colors": [
+      "#FFE667",
+      "#005187"
+    ],
+    "logo": null
+  },
+  "mallorca": {
+    "name": "Mallorca",
+    "league": "La Liga",
+    "colors": [
+      "#E20613",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "brescia": {
+    "name": "Brescia",
+    "league": "Serie B",
+    "colors": [
+      "#0055A4",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "bayer-leverkusen": {
+    "name": "Bayer Leverkusen",
+    "league": "Bundesliga",
+    "colors": [
+      "#E32221",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "lech-poznan": {
+    "name": "Lech Poznań",
+    "league": "Ekstraklasa",
+    "colors": [
+      "#1E4B9B",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "rb-salzburg": {
+    "name": "Red Bull Salzburg",
+    "league": "Austrian Bundesliga",
+    "colors": [
+      "#FFFFFF",
+      "#D2003C"
+    ],
+    "logo": null
+  },
+  "fenerbahce": {
+    "name": "Fenerbahçe",
+    "league": "Süper Lig",
+    "colors": [
+      "#163962",
+      "#FFED00"
+    ],
+    "logo": null
+  },
+  "psv": {
+    "name": "PSV Eindhoven",
+    "league": "Eredivisie",
+    "colors": [
+      "#ED1C24",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "river-plate": {
+    "name": "River Plate",
+    "league": "Argentine Primera División",
+    "colors": [
+      "#FFFFFF",
+      "#E2001A"
+    ],
+    "logo": null
+  },
+  "teplice": {
+    "name": "Teplice",
+    "league": "Czech First League",
+    "colors": [
+      "#FFD100",
+      "#0046AD"
+    ],
+    "logo": null
+  },
+  "koln": {
+    "name": "1. FC Köln",
+    "league": "Bundesliga",
+    "colors": [
+      "#ED1C24",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "aik": {
+    "name": "AIK",
+    "league": "Allsvenskan",
+    "colors": [
+      "#000000",
+      "#FFE500"
+    ],
+    "logo": null
+  },
+  "ajax": {
+    "name": "Ajax",
+    "league": "Eredivisie",
+    "colors": [
+      "#D2122E",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "club-america": {
+    "name": "Club América",
+    "league": "Liga MX",
+    "colors": [
+      "#FFE600",
+      "#002D62"
+    ],
+    "logo": null
+  },
+  "athletico-paranaense": {
+    "name": "Athletico Paranaense",
+    "league": "Brasileirão",
+    "colors": [
+      "#C8102E",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "basel": {
+    "name": "Basel",
+    "league": "Swiss Super League",
+    "colors": [
+      "#E2001A",
+      "#003DA5"
+    ],
+    "logo": null
+  },
+  "leganes": {
+    "name": "Leganés",
+    "league": "La Liga",
+    "colors": [
+      "#0045A5",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "cska-moscow": {
+    "name": "CSKA Moscow",
+    "league": "Russian Premier League",
+    "colors": [
+      "#D4003B",
+      "#003E7E"
+    ],
+    "logo": null
+  },
+  "dinamo-zagreb": {
+    "name": "Dinamo Zagreb",
+    "league": "Croatian Football League",
+    "colors": [
+      "#0033A0",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "espanyol": {
+    "name": "Espanyol",
+    "league": "La Liga",
+    "colors": [
+      "#007FC8",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "everton": {
+    "name": "Everton",
+    "league": "Premier League",
+    "colors": [
+      "#003399",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "lorient": {
+    "name": "Lorient",
+    "league": "Ligue 1",
+    "colors": [
+      "#F58113",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "schalke": {
+    "name": "Schalke 04",
+    "league": "Bundesliga",
+    "colors": [
+      "#004D9D",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "fiorentina": {
+    "name": "Fiorentina",
+    "league": "Serie A",
+    "colors": [
+      "#592C82",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "flamengo": {
+    "name": "Flamengo",
+    "league": "Brasileirão",
+    "colors": [
+      "#C3281E",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "fluminense": {
+    "name": "Fluminense",
+    "league": "Brasileirão",
+    "colors": [
+      "#870A28",
+      "#00613C"
+    ],
+    "logo": null
+  },
+  "eintracht-frankfurt": {
+    "name": "Eintracht Frankfurt",
+    "league": "Bundesliga",
+    "colors": [
+      "#E1000F",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "genk": {
+    "name": "Genk",
+    "league": "Belgian Pro League",
+    "colors": [
+      "#0055A5",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "bordeaux": {
+    "name": "Bordeaux",
+    "league": "Ligue 1",
+    "colors": [
+      "#001B50",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "getafe": {
+    "name": "Getafe",
+    "league": "La Liga",
+    "colors": [
+      "#005999",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "hamburg": {
+    "name": "Hamburger SV",
+    "league": "Bundesliga",
+    "colors": [
+      "#0A3F86",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "inter": {
+    "name": "Inter Milan",
+    "league": "Serie A",
+    "colors": [
+      "#010E80",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "le-havre": {
+    "name": "Le Havre",
+    "league": "Ligue 2",
+    "colors": [
+      "#79BDE8",
+      "#0B1F41"
+    ],
+    "logo": null
+  },
+  "rb-leipzig": {
+    "name": "RB Leipzig",
+    "league": "Bundesliga",
+    "colors": [
+      "#FFFFFF",
+      "#DD0741"
+    ],
+    "logo": null
+  },
+  "lens": {
+    "name": "Lens",
+    "league": "Ligue 1",
+    "colors": [
+      "#EC1C24",
+      "#FFF200"
+    ],
+    "logo": null
+  },
+  "marseille": {
+    "name": "Marseille",
+    "league": "Ligue 1",
+    "colors": [
+      "#FFFFFF",
+      "#2FAEE0"
+    ],
+    "logo": null
+  },
+  "montpellier": {
+    "name": "Montpellier",
+    "league": "Ligue 1",
+    "colors": [
+      "#003A70",
+      "#F26A21"
+    ],
+    "logo": null
+  },
+  "nice": {
+    "name": "Nice",
+    "league": "Ligue 1",
+    "colors": [
+      "#E30613",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "palmeiras": {
+    "name": "Palmeiras",
+    "league": "Brasileirão",
+    "colors": [
+      "#006437",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "porto": {
+    "name": "Porto",
+    "league": "Primeira Liga",
+    "colors": [
+      "#003893",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "anderlecht": {
+    "name": "Anderlecht",
+    "league": "Belgian Pro League",
+    "colors": [
+      "#522D80",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "real-betis": {
+    "name": "Real Betis",
+    "league": "La Liga",
+    "colors": [
+      "#00954C",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "real-sociedad": {
+    "name": "Real Sociedad",
+    "league": "La Liga",
+    "colors": [
+      "#0067B1",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "saint-etienne": {
+    "name": "Saint-Étienne",
+    "league": "Ligue 1",
+    "colors": [
+      "#009543",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "santos": {
+    "name": "Santos",
+    "league": "Brasileirão",
+    "colors": [
+      "#FFFFFF",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "sevilla": {
+    "name": "Sevilla",
+    "league": "La Liga",
+    "colors": [
+      "#FFFFFF",
+      "#D4021D"
+    ],
+    "logo": null
+  },
+  "shakhtar-donetsk": {
+    "name": "Shakhtar Donetsk",
+    "league": "Ukrainian Premier League",
+    "colors": [
+      "#F58220",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "sporting": {
+    "name": "Sporting CP",
+    "league": "Primeira Liga",
+    "colors": [
+      "#008057",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "rennes": {
+    "name": "Rennes",
+    "league": "Ligue 1",
+    "colors": [
+      "#E13327",
+      "#000000"
+    ],
+    "logo": null
+  },
+  "stuttgart": {
+    "name": "VfB Stuttgart",
+    "league": "Bundesliga",
+    "colors": [
+      "#FFFFFF",
+      "#E32219"
+    ],
+    "logo": null
+  },
+  "torino": {
+    "name": "Torino",
+    "league": "Serie A",
+    "colors": [
+      "#8A1E03",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "udinese": {
+    "name": "Udinese",
+    "league": "Serie A",
+    "colors": [
+      "#000000",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "bochum": {
+    "name": "VfL Bochum",
+    "league": "Bundesliga",
+    "colors": [
+      "#005CA9",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "werder-bremen": {
+    "name": "Werder Bremen",
+    "league": "Bundesliga",
+    "colors": [
+      "#1D9053",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "west-ham": {
+    "name": "West Ham United",
+    "league": "Premier League",
+    "colors": [
+      "#7A263A",
+      "#1BB1E7"
+    ],
+    "logo": null
+  },
+  "zorya-luhansk": {
+    "name": "Zorya Luhansk",
+    "league": "Ukrainian Premier League",
+    "colors": [
+      "#000000",
+      "#FFFFFF"
+    ],
+    "logo": null
+  },
+  "gremio": {
+    "name": "Grêmio",
+    "league": "Brasileirão",
+    "colors": [
+      "#0D80BF",
+      "#000000"
+    ],
+    "logo": null
+  }
+}
